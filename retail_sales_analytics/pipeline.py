@@ -16,7 +16,11 @@ from .data import clean_sales, load_sales_csv
 from .report import build_report, write_report
 
 
-def run_analysis(input_path: str | Path, output_dir: str | Path) -> dict[str, object]:
+def run_analysis(
+    input_path: str | Path,
+    output_dir: str | Path,
+    top_product_count: int = 10,
+) -> dict[str, object]:
     raw = load_sales_csv(input_path)
     sales = clean_sales(raw)
     if sales.empty:
@@ -28,7 +32,7 @@ def run_analysis(input_path: str | Path, output_dir: str | Path) -> dict[str, ob
     monthly = monthly_performance(sales)
     categories = category_performance(sales)
     regions = region_performance(sales)
-    products = product_performance(sales)
+    products = product_performance(sales, limit=top_product_count)
     customers = customer_performance(sales)
     sql_results = run_sql_analysis(sales)
 

@@ -42,10 +42,10 @@ python main.py
 Use a different CSV and output folder:
 
 ```powershell
-python main.py --input path\to\sales.csv --output reports
+python main.py --input path\to\sales.csv --output reports --top-products 5
 ```
 
-The script writes cleaned data, CSV summaries, `reports/sales_dashboard.png`, and `reports/summary.md`.
+`--top-products` controls the number of products shown in the top-products CSV and dashboard; it defaults to 10 and must be positive. The script writes cleaned data, CSV summaries, `reports/sales_dashboard.png`, and `reports/summary.md`.
 
 ## Run tests
 
