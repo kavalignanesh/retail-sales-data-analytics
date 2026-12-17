@@ -87,6 +87,23 @@ class SalesCleaningTests(unittest.TestCase):
 
         self.assertEqual(cleaned["line_id"].tolist(), [1, 2, 3])
 
+    def test_removes_infinite_quantity_and_unit_price(self):
+        raw = raw_sales()
+        infinite_quantity = raw.iloc[[0]].copy()
+        infinite_quantity["line_id"] = 8
+        infinite_quantity["order_id"] = "O-INF-QUANTITY"
+        infinite_quantity["quantity"] = np.inf
+        infinite_price = raw.iloc[[1]].copy()
+        infinite_price["line_id"] = 9
+        infinite_price["order_id"] = "O-INF-PRICE"
+        infinite_price["unit_price"] = np.inf
+        raw = pd.concat([raw, infinite_quantity, infinite_price], ignore_index=True)
+
+        cleaned = clean_sales(raw)
+
+        self.assertNotIn(8, cleaned["line_id"].tolist())
+        self.assertNotIn(9, cleaned["line_id"].tolist())
+
     def test_rejects_missing_required_columns(self):
         with self.assertRaisesRegex(ValueError, "Missing required columns"):
             clean_sales(pd.DataFrame({"order_id": ["O-1"]}))

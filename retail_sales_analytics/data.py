@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 REQUIRED_COLUMNS = {
@@ -91,6 +92,8 @@ def clean_sales(raw: pd.DataFrame) -> pd.DataFrame:
     valid_values = (
         sales["quantity"].gt(0)
         & sales["unit_price"].gt(0)
+        & np.isfinite(sales["quantity"])
+        & np.isfinite(sales["unit_price"])
         & sales["discount"].ge(0)
         & sales["discount"].lt(1)
     )
