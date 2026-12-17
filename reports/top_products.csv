@@ -1,0 +1,11 @@
+product_id,product_name,category,revenue,units,orders
+P050,Accessories Model 05,Technology,60555.706,109,32
+P004,Chairs Model 04,Furniture,47456.167,124,37
+P043,Phones Model 03,Technology,47194.9735,120,31
+P053,Printers Model 03,Technology,43662.0185,84,29
+P047,Accessories Model 02,Technology,42798.881,121,29
+P048,Accessories Model 03,Technology,41286.3275,66,17
+P042,Phones Model 02,Technology,37548.5345,115,35
+P055,Printers Model 05,Technology,36463.4175,113,29
+P002,Chairs Model 02,Furniture,32939.6495,116,31
+P003,Chairs Model 03,Furniture,32467.3615,97,29

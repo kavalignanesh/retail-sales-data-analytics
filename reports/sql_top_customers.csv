@@ -1,0 +1,11 @@
+customer_id,customer_segment,revenue,orders
+C0036,Home Office,18132.86,8
+C0141,Corporate,17467.69,7
+C0153,Corporate,16381.28,8
+C0052,Consumer,15408.64,6
+C0132,Corporate,14436.61,6
+C0054,Consumer,14314.8,4
+C0014,Corporate,14036.5,5
+C0022,Consumer,13380.89,7
+C0089,Corporate,13292.4,5
+C0136,Corporate,13251.97,5
