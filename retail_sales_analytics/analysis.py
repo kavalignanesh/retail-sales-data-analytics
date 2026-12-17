@@ -72,6 +72,8 @@ def region_performance(sales: pd.DataFrame) -> pd.DataFrame:
 
 
 def product_performance(sales: pd.DataFrame, limit: int = 10) -> pd.DataFrame:
+    if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+        raise ValueError("limit must be a positive integer.")
     return (
         sales.groupby(["product_id", "product_name", "category"], as_index=False)
         .agg(revenue=("revenue", "sum"), units=("quantity", "sum"), orders=("order_id", "nunique"))

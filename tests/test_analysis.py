@@ -9,6 +9,7 @@ from retail_sales_analytics.analysis import (
     calculate_kpis,
     category_performance,
     monthly_performance,
+    product_performance,
     region_performance,
     run_sql_analysis,
 )
@@ -140,6 +141,12 @@ class SalesAnalysisTests(unittest.TestCase):
         self.assertEqual(set(sql["by_region"]["region"]), set(region_summary["region"]))
         self.assertAlmostEqual(float(sql["monthly"]["revenue"].sum()), 160.0, places=2)
         self.assertEqual(len(sql["top_customers"]), 2)
+
+    def test_product_limit_must_be_a_positive_integer(self):
+        for limit in (0, -1, 1.5, True):
+            with self.subTest(limit=limit):
+                with self.assertRaisesRegex(ValueError, "positive integer"):
+                    product_performance(self.sales, limit=limit)
 
 
 if __name__ == "__main__":
