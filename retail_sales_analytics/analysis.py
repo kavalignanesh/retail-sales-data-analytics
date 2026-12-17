@@ -1,6 +1,7 @@
 """Pandas, NumPy, and SQLite summaries for cleaned retail sales."""
 
 import sqlite3
+from contextlib import closing
 
 import numpy as np
 import pandas as pd
@@ -93,7 +94,7 @@ def customer_performance(sales: pd.DataFrame) -> pd.DataFrame:
 
 def run_sql_analysis(sales: pd.DataFrame) -> dict[str, pd.DataFrame]:
     """Run aggregation and join examples against an in-memory SQLite database."""
-    with sqlite3.connect(":memory:") as connection:
+    with closing(sqlite3.connect(":memory:")) as connection, connection:
         sales.to_sql("sales", connection, index=False, if_exists="replace")
         sales[["product_id", "product_name", "category", "subcategory"]].drop_duplicates("product_id").to_sql(
             "products", connection, index=False, if_exists="replace"
