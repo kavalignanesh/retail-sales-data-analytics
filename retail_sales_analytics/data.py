@@ -27,7 +27,7 @@ def load_sales_csv(path: str | Path) -> pd.DataFrame:
     source = Path(path)
     if not source.is_file():
         raise FileNotFoundError(f"Sales CSV not found: {source}")
-    return pd.read_csv(source)
+    return pd.read_csv(source, encoding="utf-8-sig")
 
 
 def clean_sales(raw: pd.DataFrame) -> pd.DataFrame:

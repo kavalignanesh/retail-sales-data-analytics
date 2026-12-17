@@ -1,4 +1,6 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
@@ -10,7 +12,7 @@ from retail_sales_analytics.analysis import (
     region_performance,
     run_sql_analysis,
 )
-from retail_sales_analytics.data import clean_sales
+from retail_sales_analytics.data import clean_sales, load_sales_csv
 
 
 def raw_sales() -> pd.DataFrame:
@@ -76,6 +78,14 @@ class SalesCleaningTests(unittest.TestCase):
         self.assertEqual(cleaned["line_id"].tolist(), [1, 2, 3])
         self.assertEqual(float(cleaned.loc[cleaned["line_id"] == 2, "discount"].iloc[0]), 0.0)
         self.assertAlmostEqual(float(cleaned["revenue"].sum()), 160.0)
+
+    def test_loads_utf8_bom_csv_without_renaming_first_column(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "sales.csv"
+            raw_sales().to_csv(path, index=False, encoding="utf-8-sig")
+            cleaned = clean_sales(load_sales_csv(path))
+
+        self.assertEqual(cleaned["line_id"].tolist(), [1, 2, 3])
 
     def test_rejects_missing_required_columns(self):
         with self.assertRaisesRegex(ValueError, "Missing required columns"):
