@@ -21,6 +21,9 @@ def run_analysis(
     output_dir: str | Path,
     top_product_count: int = 10,
 ) -> dict[str, object]:
+    if isinstance(top_product_count, bool) or not isinstance(top_product_count, int) or top_product_count < 1:
+        raise ValueError("top_product_count must be a positive integer.")
+
     raw = load_sales_csv(input_path)
     sales = clean_sales(raw)
     if sales.empty:
