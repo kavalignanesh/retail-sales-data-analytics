@@ -25,6 +25,11 @@ class CommandLineTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 build_parser().parse_args(["--top-products", "0"])
 
+    def test_pipeline_rejects_invalid_top_product_counts_before_reading(self):
+        for count in (0, -1, True, 1.5, "2"):
+            with self.subTest(count=count), self.assertRaisesRegex(ValueError, "positive integer"):
+                run_analysis("missing.csv", "unused-output", top_product_count=count)
+
     def test_pipeline_writes_the_requested_number_of_top_products(self):
         input_path = PROJECT_ROOT / "data" / "raw" / "retail_sales.csv"
         with TemporaryDirectory() as directory:
