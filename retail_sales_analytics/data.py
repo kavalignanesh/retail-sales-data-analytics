@@ -51,6 +51,8 @@ def clean_sales(raw: pd.DataFrame) -> pd.DataFrame:
         raise ValueError(f"Missing required columns: {', '.join(missing)}")
 
     sales["order_date"] = pd.to_datetime(sales["order_date"], errors="coerce")
+    discount_input = sales["discount"]
+    missing_discount = discount_input.isna() | discount_input.astype("string").str.strip().eq("").fillna(False)
     for column in ("quantity", "unit_price", "discount"):
         sales[column] = pd.to_numeric(sales[column], errors="coerce")
 
@@ -69,7 +71,7 @@ def clean_sales(raw: pd.DataFrame) -> pd.DataFrame:
         sales[column] = sales[column].astype("string").str.strip()
         sales[column] = sales[column].replace("", pd.NA)
 
-    sales["discount"] = sales["discount"].fillna(0.0)
+    sales["discount"] = sales["discount"].mask(missing_discount, 0.0)
     sales["customer_segment"] = sales["customer_segment"].fillna("Unknown")
     sales["state"] = sales["state"].fillna("Unknown")
 
@@ -86,6 +88,7 @@ def clean_sales(raw: pd.DataFrame) -> pd.DataFrame:
             "subcategory",
             "quantity",
             "unit_price",
+            "discount",
         ]
     )
     sales = sales.drop_duplicates(subset=["line_id"], keep="first")
