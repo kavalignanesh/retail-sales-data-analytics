@@ -91,7 +91,6 @@ def clean_sales(raw: pd.DataFrame) -> pd.DataFrame:
             "discount",
         ]
     )
-    sales = sales.drop_duplicates(subset=["line_id"], keep="first")
     valid_values = (
         sales["quantity"].gt(0)
         & sales["unit_price"].gt(0)
@@ -100,7 +99,7 @@ def clean_sales(raw: pd.DataFrame) -> pd.DataFrame:
         & sales["discount"].ge(0)
         & sales["discount"].lt(1)
     )
-    sales = sales.loc[valid_values].copy()
+    sales = sales.loc[valid_values].drop_duplicates(subset=["line_id"], keep="first").copy()
 
     sales["gross_sales"] = sales["quantity"] * sales["unit_price"]
     sales["revenue"] = sales["gross_sales"] * (1 - sales["discount"])
